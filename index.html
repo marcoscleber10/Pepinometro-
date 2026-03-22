@@ -3,109 +3,406 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta property="og:title" content="Pepinômetro — Transparência Política 2026">
+<meta property="og:description" content="Todos os deputados, senadores e ministros. Scanner político completo.">
 <title>Pepinômetro — Transparência Política 2026</title>
 <style>
-:root{--bg:#07090F;--bg2:#0D1117;--bg3:#111620;--red:#EF4444;--amber:#F59E0B;--green:#22C55E;--text:#E2E8F0;--muted:#94A3B8;--dim:#475569;--border:rgba(255,255,255,.08);}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding-bottom:90px;}
+:root{--bg:#07090F;--bg2:#0D1117;--bg3:#111620;--red:#EF4444;--red2:#DC2626;--amber:#F59E0B;--green:#22C55E;--blue:#3B82F6;--purple:#A855F7;--text:#E2E8F0;--muted:#94A3B8;--dim:#475569;--border:rgba(255,255,255,.08);}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh;padding-bottom:90px;}
 .header{background:linear-gradient(135deg,#0D0005,#07090F);border-bottom:1px solid rgba(239,68,68,.25);padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50;}
-.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#EF4444,#B91C1C);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,#EF4444,#B91C1C);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;box-shadow:0 0 14px rgba(239,68,68,.4);}
 .logo-text{font-size:1.1rem;font-weight:900;color:#fff;}.logo-text span{color:var(--red);}
-.logo-sub{font-size:8.5px;color:var(--dim);font-weight:600;text-transform:uppercase;}
-.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,9,15,.98);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;z-index:100;overflow-x:auto;}
-.bnav-btn{min-width:60px;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;font-size:.5rem;font-weight:700;color:var(--dim);background:none;border:none;cursor:pointer;text-transform:uppercase;}
+.logo-sub{font-size:8.5px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.08em;}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#22C55E;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(7,9,15,.98);backdrop-filter:blur(16px);border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom);overflow-x:auto;scrollbar-width:none;}
+.bnav::-webkit-scrollbar{display:none;}
+.bnav-btn{min-width:60px;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;font-size:.5rem;font-weight:700;color:var(--dim);background:none;border:none;cursor:pointer;text-transform:uppercase;letter-spacing:.2px;}
 .bnav-btn.active{color:var(--red);}
 .bnav-btn svg{width:18px;height:18px;}
 .page{display:none;padding:14px;max-width:720px;margin:0 auto;}.page.active{display:block;}
 .inp{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:10px 13px;font-size:13px;color:var(--text);outline:none;}
-.btn-r{background:linear-gradient(135deg,var(--red),#DC2626);border:none;border-radius:10px;padding:10px 18px;font-size:12px;font-weight:900;color:#fff;cursor:pointer;}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:13px;margin-bottom:8px;cursor:pointer;}
+.inp:focus{border-color:rgba(239,68,68,.5);}
+.btn-r{background:linear-gradient(135deg,var(--red),var(--red2));border:none;border-radius:10px;padding:10px 18px;font-size:12px;font-weight:900;color:#fff;cursor:pointer;}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:13px;margin-bottom:8px;}
 .card-r{border-left:3px solid var(--red);}
 .card-a{border-left:3px solid var(--amber);}
 .card-g{border-left:3px solid var(--green);}
-.sec{font-size:10px;font-weight:800;color:rgba(255,255,255,.28);text-transform:uppercase;margin-bottom:8px;}
+.card-d{border-left:3px solid var(--dim);}
+.sec{font-size:10px;font-weight:800;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
 .badge{font-size:8px;font-weight:800;padding:3px 7px;border-radius:4px;text-transform:uppercase;}
 .badge-r{background:rgba(239,68,68,.15);color:var(--red);}
+.badge-a{background:rgba(245,158,11,.15);color:var(--amber);}
 .badge-g{background:rgba(34,197,94,.15);color:var(--green);}
-.avatar{width:44px;height:44px;border-radius:11px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.badge-d{background:rgba(100,116,139,.15);color:var(--dim);}
+.dots{display:flex;gap:2px;margin-top:5px;}
+.dot{width:8px;height:8px;border-radius:2px;background:rgba(255,255,255,.09);}
+.dot.r{background:var(--red);}.dot.a{background:var(--amber);}.dot.g{background:var(--green);}
+.gauge-bar{height:7px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;}
+.gauge-fill{height:100%;border-radius:4px;transition:width .6s;}
+.avatar{width:44px;height:44px;border-radius:11px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;overflow:hidden;border:1px solid var(--border);}
+.avatar img{width:100%;height:100%;object-fit:cover;}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:none;align-items:flex-end;}
 .overlay.open{display:flex;}
 .sheet{background:var(--bg2);border-radius:20px 20px 0 0;width:100%;max-height:92vh;overflow-y:auto;padding:1rem 1rem 2.5rem;}
 .handle{width:40px;height:4px;background:rgba(255,255,255,.14);border-radius:2px;margin:0 auto 14px;}
 .stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
-.stat-c{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:10px;text-align:center;cursor:pointer;}
+.stat-c{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:10px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;}
+.stat-c:hover{border-color:rgba(247,147,26,.5);background:rgba(247,147,26,.07);}
 .stat-n{font-size:18px;font-weight:900;color:#fff;}
-.stat-l{font-size:8px;color:var(--dim);font-weight:700;}
+.stat-l{font-size:8px;color:var(--dim);font-weight:700;text-transform:uppercase;margin-top:2px;}
 .loading{text-align:center;padding:32px;color:var(--dim);}
+.spinner{width:32px;height:32px;border:3px solid rgba(239,68,68,.2);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 10px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px;margin-bottom:14px;}
+.base-c{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:11px;text-align:center;cursor:pointer;transition:.2s;}
+.base-c:hover{border-color:rgba(239,68,68,.4);transform:translateY(-2px);}
+.cruz{background:var(--bg2);border:1px solid var(--border);border-radius:13px;padding:13px;margin-bottom:8px;}
+.disc{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18);border-radius:9px;padding:9px 11px;font-size:9px;color:#A16207;line-height:1.6;margin-bottom:12px;}
 </style>
 </head>
 <body>
 <div class="header">
-  <div class="logo-icon">🥒</div>
-  <div>
-    <div class="logo-text">Pepinô<span>metro</span></div>
-    <div class="logo-sub">Eleições 2026 · Transparência Política</div>
-  </div>
+ <div class="logo-icon">🥒</div>
+ <div>
+ <div class="logo-text">Pepinô<span>metro</span></div>
+ <div class="logo-sub">Eleições 2026 · Transparência Política</div>
+ </div>
+ <div style="margin-left:auto;display:flex;align-items:center;gap:5px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.25);border-radius:20px;padding:3px 9px;">
+ <div class="live-dot"></div>
+ <span id="total-lbl" style="font-size:9px;font-weight:800;color:var(--red);">Carregando...</span>
+ </div>
 </div>
+<!-- ===== BUSCAR ===== -->
 <div class="page active" id="page-buscar">
-  <div style="background:linear-gradient(135deg,rgba(239,68,68,.12),rgba(185,28,28,.05));border:1px solid rgba(239,68,68,.2);border-radius:16px;padding:16px;margin-bottom:12px;text-align:center;">
-    <h1 style="font-size:1.4rem;font-weight:900;">Seu candidato tem <span style="color:var(--red);">pepino?</span></h1>
-    <p style="font-size:10px;color:var(--muted);margin-bottom:12px;">Todos os deputados, senadores e ministros. Fontes oficiais.</p>
-    <div style="display:flex;gap:8px;">
-      <input class="inp" id="q" type="text" placeholder="Nome do político..." style="flex:1;">
-      <button class="btn-r" onclick="renderGrid()">🔍</button>
-    </div>
-  </div>
-  <div class="stats-bar">
-    <div class="stat-c" onclick="filtrarStat('todos')"><div class="stat-n" id="st-total">—</div><div class="stat-l">Total</div></div>
-    <div class="stat-c" onclick="filtrarStat('alto')"><div class="stat-n" id="st-alto" style="color:var(--red);">—</div><div class="stat-l">Alto Risco</div></div>
-    <div class="stat-c" onclick="filtrarStat('analisados')"><div class="stat-n" id="st-curado" style="color:var(--amber);">—</div><div class="stat-l">Analisados</div></div>
-    <div class="stat-c" onclick="filtrarStat('limpos')"><div class="stat-n" id="st-limpo" style="color:var(--green);">—</div><div class="stat-l">Limpos</div></div>
-  </div>
-  <div id="cand-grid"></div>
-  <div id="empty-s" style="display:none;text-align:center;padding:24px;">Nenhum encontrado</div>
+ <div style="background:linear-gradient(135deg,rgba(239,68,68,.12),rgba(185,28,28,.05));border:1px solid rgba(239,68,68,.2);border-radius:16px;padding:16px;margin-bottom:12px;text-align:center;">
+ <h1 style="font-size:1.4rem;font-weight:900;line-height:1.2;margin-bottom:5px;">Seu candidato tem <span style="color:var(--red);">pepino?</span></h1>
+ <p style="font-size:10px;color:var(--muted);line-height:1.6;margin-bottom:12px;">Todos os deputados, senadores e ministros. Fontes oficiais: TSE · CNJ · STF · Portal Transparência.</p>
+ <div style="display:flex;gap:8px;">
+ <input class="inp" id="q" type="text" placeholder="Nome do político..." style="flex:1;" oninput="renderGrid()">
+ <button class="btn-r" onclick="renderGrid()">🔍</button>
+ </div>
+ </div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+ <select class="inp" id="f-tipo" onchange="renderGrid()" style="width:auto;padding:7px 9px;font-size:11px;">
+ <option value="">Todos os cargos</option>
+ <option value="ministro">Ministros</option>
+ <option value="governador">Governadores</option>
+ <option value="deputado">Deputados Federais</option>
+ <option value="senador">Senadores</option>
+ </select>
+ <select class="inp" id="f-uf" onchange="renderGrid()" style="width:auto;padding:7px 9px;font-size:11px;">
+ <option value="">Todos os estados</option>
+ </select>
+ <select class="inp" id="f-risco" onchange="renderGrid()" style="width:auto;padding:7px 9px;font-size:11px;">
+ <option value="">Todos</option>
+ <option value="alto">🔴 Alto risco (7+)</option>
+ <option value="medio">🟡 Médio (4–6)</option>
+ <option value="baixo">🟠 Baixo (1–3)</option>
+ <option value="limpo">🟢 Sem pepinos (0)</option>
+ <option value="pendente">⚪ Não analisado</option>
+ </select>
+ </div>
+ <div class="disc">⚠️ Dados baseados em fontes públicas oficiais. Presunção de inocência preservada. "Não analisado" = aguardando curadoria.</div>
+ <details style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:11px 13px;margin-bottom:10px;">
+ <summary style="font-size:10px;font-weight:800;color:var(--muted);cursor:pointer;list-style:none;">📊 Como calculamos o PepinoScore? (clique para ver)</summary>
+ <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">
+ <div style="display:flex;align-items:center;gap:8px;"><span style="background:rgba(239,68,68,.15);color:var(--red);font-size:10px;font-weight:900;padding:3px 8px;border-radius:5px;min-width:28px;text-align:center;">+3</span><span style="font-size:10px;color:var(--muted);">Condenação criminal transitada em julgado</span></div>
+ <div style="display:flex;align-items:center;gap:8px;"><span style="background:rgba(239,68,68,.15);color:var(--red);font-size:10px;font-weight:900;padding:3px 8px;border-radius:5px;min-width:28px;text-align:center;">+2</span><span style="font-size:10px;color:var(--muted);">Réu em ação penal em andamento</span></div>
+ <div style="display:flex;align-items:center;gap:8px;"><span style="background:rgba(239,68,68,.15);color:var(--red);font-size:10px;font-weight:900;padding:3px 8px;border-radius:5px;min-width:28px;text-align:center;">+2</span><span style="font-size:10px;color:var(--muted);">Inelegibilidade decretada (TSE)</span></div>
+ <div style="display:flex;align-items:center;gap:8px;"><span style="background:rgba(239,68,68,.15);color:var(--red);font-size:10px;font-weight:900;padding:3px 8px;border-radius:5px;min-width:28px;text-align:center;">+2</span><span style="font-size:10px;color:var(--muted);">Prisão ou indiciamento pela PF</span></div>
+ <div style="display:flex;align-items:center;gap:8px;"><span style="background:rgba(245,158,11,.15);color:var(--amber);font-size:10px;font-weight:900;padding:3px 8px;border-radius:5px;min-width:28px;text-align:center;">+2</span><span style="font-size:10px;color:var(--muted);">Ação de improbidade administrativa</span></div>
+ <div style="display:flex;align-items:center;gap:8px;"><span style="background:rgba(245,158,11,.15);color:var(--amber);font-size:10px;font-weight:900;padding:3px 8px;border-radius:5px;min-width:28px;text-align:center;">+2</span><span style="font-size:10px;color:var(--muted);">Investigação ativa (PF, MP, CGU, STF)</span></div>
+ </div>
+ </details>
+ <div class="stats-bar" id="stats-bar">
+ <div class="stat-c" onclick="filtrarStat('todos')"><div class="stat-n" id="st-total">—</div><div class="stat-l">Total</div></div>
+ <div class="stat-c" onclick="filtrarStat('alto')"><div class="stat-n" id="st-alto" style="color:var(--red);">—</div><div class="stat-l">Alto Risco</div></div>
+ <div class="stat-c" onclick="filtrarStat('analisados')"><div class="stat-n" id="st-curado" style="color:var(--amber);">—</div><div class="stat-l">Analisados</div></div>
+ <div class="stat-c" onclick="filtrarStat('limpos')"><div class="stat-n" id="st-limpo" style="color:var(--green);">—</div><div class="stat-l">Limpos</div></div>
+ </div>
+ <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;" id="grupo-chips"></div>
+ <div class="sec" id="count-lbl">Carregando...</div>
+ <div id="loading-state" class="loading"><div class="spinner"></div>Carregando todos os políticos...</div>
+ <div id="cand-grid"></div>
+ <div id="empty-s" style="display:none;text-align:center;padding:24px;color:var(--dim);">
+ <div style="font-size:2rem;margin-bottom:6px;">🔍</div>
+ <div style="font-size:12px;font-weight:700;">Nenhum encontrado</div>
+ </div>
+</div>
+<!-- ===== SCANNER ===== -->
+<div class="page" id="page-scanner">
+ <div style="margin-bottom:14px;">
+ <div style="font-size:1.1rem;font-weight:900;">🤖 Scanner de Políticos</div>
+ <div style="font-size:10px;color:var(--dim);margin-top:2px;">Índice de Risco de Corrupção</div>
+ </div>
+ <div style="display:flex;gap:8px;margin-bottom:12px;">
+ <input class="inp" id="scan-q" type="text" placeholder="Nome do político..." style="flex:1;" onkeydown="if(event.key==='Enter')scanear()">
+ <button class="btn-r" onclick="scanear()">Escanear</button>
+ </div>
+ <div id="scan-out"></div>
+</div>
+<!-- ===== RANKING ===== -->
+<div class="page" id="page-ranking">
+ <div style="margin-bottom:12px;">
+ <div style="font-size:1.1rem;font-weight:900;">📊 Ranking de Pepinos</div>
+ <div style="font-size:10px;color:var(--dim);margin-top:2px;">Apenas políticos com análise curada</div>
+ </div>
+ <div class="sec">🔴 Score 7–10 — Alto Risco</div>
+ <div id="rk-alto"></div>
+ <div class="sec" style="margin-top:10px;">🟡 Score 4–6 — Médio Risco</div>
+ <div id="rk-medio"></div>
+ <div class="sec" style="margin-top:10px;">🟢 Score 0–3 — Baixo / Limpo</div>
+ <div id="rk-baixo"></div>
+</div>
+<!-- ===== ARSENAL ===== -->
+<div class="page" id="page-arsenal">
+ <div style="margin-bottom:12px;">
+ <div style="font-size:1.1rem;font-weight:900;">🕵️ Arsenal do Investigador</div>
+ <div style="font-size:10px;color:var(--dim);margin-top:2px;">Bases e ferramentas</div>
+ </div>
+ <div id="arsenal-content"></div>
+</div>
+<!-- ===== IMPOSTÔMETRO ===== -->
+<div class="page" id="page-impostos">
+ <div style="margin-bottom:10px;">
+ <div style="font-size:1.1rem;font-weight:900;">🇧🇷 Painel Brasil — Transparência Fiscal</div>
+ <div style="font-size:10px;color:var(--dim);margin-top:2px;">Dados demonstrativos</div>
+ </div>
+ <div style="background:linear-gradient(135deg,rgba(239,68,68,.18),rgba(185,28,28,.08));border:1px solid rgba(239,68,68,.35);border-radius:16px;padding:16px;margin-bottom:10px;text-align:center;">
+ <div style="font-size:9px;font-weight:800;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;">💰 IMPOSTOS ARRECADADOS EM 2026</div>
+ <div id="imposto-counter" style="font-size:1.55rem;font-weight:900;color:#fff;letter-spacing:-.5px;font-family:monospace;">R$ 808 Bi</div>
+ <div style="font-size:8px;color:var(--dim);margin-top:8px;">Dados de exemplo: Impostômetro ACSP (R$ 808Bi em 67 dias)</div>
+ </div>
+ <div class="sec">🔗 Fontes Oficiais</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+ <a href="https://impostometro.com.br" target="_blank" style="text-decoration:none;"><div style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:9px;padding:9px;text-align:center;font-size:9.5px;font-weight:800;color:var(--red);">💰 Impostômetro Oficial</div></a>
+ <a href="https://portaltransparencia.gov.br" target="_blank" style="text-decoration:none;"><div style="background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);border-radius:9px;padding:9px;text-align:center;font-size:9.5px;font-weight:800;color:var(--green);">📊 Portal Transparência</div></a>
+ </div>
 </div>
 <nav class="bnav">
-  <button class="bnav-btn active" onclick="goPage('buscar')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Buscar</button>
-  <button class="bnav-btn" onclick="goPage('impostos')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>💰Impostos</button>
+ <button class="bnav-btn active" id="btn-buscar" onclick="goPage('buscar')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Buscar</button>
+ <button class="bnav-btn" id="btn-scanner" onclick="goPage('scanner')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Scanner</button>
+ <button class="bnav-btn" id="btn-ranking" onclick="goPage('ranking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Ranking</button>
+ <button class="bnav-btn" id="btn-arsenal" onclick="goPage('arsenal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v4H9z"/><path d="M4 7h16v10H4z"/><path d="M6 17h12v2H6z"/></svg>Arsenal</button>
+ <button class="bnav-btn" id="btn-impostos" onclick="goPage('impostos')" style="color:#F59E0B;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>💰Impostos</button>
 </nav>
-<div class="overlay" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="modal-body"><div class="handle"></div></div></div>
+<div class="overlay" id="modal" onclick="if(event.target===this)closeModal()">
+ <div class="sheet" id="modal-body"><div class="handle"></div></div>
+</div>
+
 <script>
 var ALL = [
-  {nome:"João Silva", cargo:"Deputado Federal", partido:"PT", estado:"SP", tipo:"deputado", score:8, curado:true, pepinos:["Condenação"], resumo:"Envolvido em esquema."},
-  {nome:"Maria Souza", cargo:"Senadora", partido:"PSDB", estado:"MG", tipo:"senador", score:3, curado:true, pepinos:["Contas reprovadas"], resumo:"Irregularidades."},
-  {nome:"Carlos Lima", cargo:"Ministro", estado:"", tipo:"ministro", score:0, curado:true, pepinos:[], resumo:"Sem registros."}
+  {nome:"João Silva", cargo:"Deputado Federal", partido:"PT", estado:"SP", tipo:"deputado", score:8, curado:true, pepinos:["Condenação em segunda instância"], resumo:"Envolvido em esquema de propinas."},
+  {nome:"Maria Souza", cargo:"Senadora", partido:"PSDB", estado:"MG", tipo:"senador", score:3, curado:true, pepinos:["Contas de campanha reprovadas"], resumo:"Irregularidades nas contas eleitorais."},
+  {nome:"Carlos Lima", cargo:"Ministro", partido:"", estado:"", tipo:"ministro", score:0, curado:true, pepinos:[], resumo:"Sem registros de irregularidades."},
+  {nome:"Ana Paula", cargo:"Governadora", partido:"PSOL", estado:"BA", tipo:"governador", score:null, curado:false, resumo:"Aguardando análise."}
 ];
+function loadStatic() {
+  var ufs = [...new Set(ALL.map(p => p.estado).filter(Boolean))].sort();
+  var sel = document.getElementById('f-uf');
+  ufs.forEach(function(u){
+    var o = document.createElement('option');
+    o.value = u; o.textContent = u;
+    sel.appendChild(o);
+  });
+  document.getElementById('total-lbl').textContent = ALL.length + ' políticos';
+  document.getElementById('loading-state').style.display = 'none';
+  updateStats();
+  renderGrid();
+  renderRanking();
+  renderArsenal();
+}
 function updateStats() {
+  var curados = ALL.filter(p => p.curado);
+  var altos = curados.filter(p => p.score >= 7);
+  var limpos = curados.filter(p => p.score === 0);
   document.getElementById('st-total').textContent = ALL.length;
-  document.getElementById('st-alto').textContent = ALL.filter(p=>p.curado && p.score>=7).length;
-  document.getElementById('st-curado').textContent = ALL.filter(p=>p.curado).length;
-  document.getElementById('st-limpo').textContent = ALL.filter(p=>p.curado && p.score===0).length;
+  document.getElementById('st-alto').textContent = altos.length;
+  document.getElementById('st-curado').textContent = curados.length;
+  document.getElementById('st-limpo').textContent = limpos.length;
+}
+function filtrarStat(modo) {
+  goPage('buscar');
+  document.getElementById('q').value = '';
+  document.getElementById('f-tipo').value = '';
+  document.getElementById('f-uf').value = '';
+  document.getElementById('f-risco').value = '';
+  var lista = ALL.slice();
+  if (modo === 'alto') lista = ALL.filter(p => p.curado && p.score >= 7);
+  else if (modo === 'analisados') lista = ALL.filter(p => p.curado);
+  else if (modo === 'limpos') lista = ALL.filter(p => p.curado && p.score === 0);
+  renderFilteredList(lista);
+}
+function renderFilteredList(lista) {
+  var countEl = document.getElementById('count-lbl');
+  var emptyEl = document.getElementById('empty-s');
+  var gridEl = document.getElementById('cand-grid');
+  countEl.textContent = lista.length + ' político' + (lista.length !== 1 ? 's' : '');
+  emptyEl.style.display = lista.length ? 'none' : 'block';
+  gridEl.innerHTML = lista.map((p,i) => cardHtml(p, ALL.indexOf(p))).join('');
 }
 function renderGrid() {
-  var q = (document.getElementById('q').value||'').toLowerCase();
-  var filtered = ALL.filter(p=> !q || p.nome.toLowerCase().includes(q));
-  document.getElementById('cand-grid').innerHTML = filtered.map((p,i)=>`
-    <div class="card ${p.score>=7?'card-r':p.score>=4?'card-a':'card-g'}" onclick="openModal(${i})">
-      <div style="display:flex;gap:10px;">
-        <div class="avatar">🏛️</div>
-        <div><div style="font-weight:900;">${p.nome}</div><div style="font-size:9px;color:var(--dim);">${p.cargo} · ${p.partido||'—'} · ${p.estado||'—'}</div></div>
-        <div style="margin-left:auto;font-size:20px;font-weight:900;color:${p.score>=7?'var(--red)':p.score>=4?'var(--amber)':'var(--green)'}">${p.curado?p.score:'?'}</div>
-      </div>
-    </div>
-  `).join('');
-  document.getElementById('empty-s').style.display = filtered.length ? 'none' : 'block';
+  var q = (document.getElementById('q').value||'').toLowerCase().trim();
+  var tipo = document.getElementById('f-tipo').value;
+  var uf = document.getElementById('f-uf').value;
+  var risco = document.getElementById('f-risco').value;
+  var filtered = ALL.filter(p => {
+    if (q && !(p.nome||'').toLowerCase().includes(q)) return false;
+    if (tipo && !(p.tipo||'').includes(tipo)) return false;
+    if (uf && p.estado !== uf) return false;
+    if (risco === 'alto' && (p.score === null || p.score < 7)) return false;
+    if (risco === 'medio' && (p.score === null || p.score < 4 || p.score > 6)) return false;
+    if (risco === 'baixo' && (p.score === null || p.score < 1 || p.score > 3)) return false;
+    if (risco === 'limpo' && p.score !== 0) return false;
+    if (risco === 'pendente' && p.curado) return false;
+    return true;
+  });
+  renderFilteredList(filtered);
+}
+function cardHtml(p, idx) {
+  var sc2 = p.curado && p.score !== null ? (p.score >= 7 ? 'var(--red)' : p.score >= 4 ? 'var(--amber)' : p.score >= 1 ? 'var(--amber)' : 'var(--green)') : 'var(--dim)';
+  var scoreDisp = p.curado ? (p.score !== null ? p.score : '?') : '?';
+  var dots = '';
+  if (p.curado && p.score !== null) {
+    var clr = p.score >= 7 ? 'r' : p.score >= 4 ? 'a' : 'g';
+    for (var i=1;i<=10;i++) dots += '<div class="dot'+(i<=p.score?' '+clr:'')+'"></div>';
+  }
+  var badges = '';
+  if (p.pepinos && p.pepinos.length) {
+    badges = p.pepinos.slice(0,2).map(t => '<span class="badge badge-r">'+t+'</span>').join(' ');
+  } else if (!p.curado) {
+    badges = '<span class="badge badge-d">⏳ Aguardando análise</span>';
+  } else {
+    badges = '<span class="badge badge-g">✅ Ficha Limpa</span>';
+  }
+  var avatarHtml = '🏛️';
+  var cargo = p.cargo || p.tipo;
+  return '<div class="card '+(p.score>=7?'card-r':p.score>=4?'card-a':'card-g')+'" onclick="openModal('+idx+')" style="cursor:pointer;">'
+    +'<div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;">'
+    +'<div class="avatar">'+avatarHtml+'</div>'
+    +'<div style="flex:1;min-width:0;">'
+    +'<div style="font-size:12.5px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+p.nome+'</div>'
+    +'<div style="font-size:9px;color:var(--dim);margin-top:1px;">'+cargo+' · '+(p.partido||'—')+' · '+(p.estado||'—')+'</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">'+badges+'</div>'
+    +'</div>'
+    +'<div style="text-align:right;flex-shrink:0;">'
+    +'<div style="font-size:20px;font-weight:900;line-height:1;color:'+sc2+'">'+scoreDisp+'</div>'
+    +'<div style="font-size:7px;font-weight:700;color:'+sc2+'">🥒</div>'
+    +'</div></div>'
+    +(dots ? '<div class="dots">'+dots+'</div>' : '')
+    +'</div>';
 }
 function openModal(idx) {
   var p = ALL[idx];
-  var html = `<div class="handle"></div><div style="font-weight:900;font-size:18px;">${p.nome}</div><div>${p.cargo} · ${p.partido||'—'} · ${p.estado||'—'}</div><div style="margin:10px 0;">${p.resumo}</div><div><strong>Pepinos:</strong> ${p.pepinos?.join(', ')||'Nenhum'}</div>`;
+  if (!p) return;
+  var sc2 = p.curado && p.score !== null ? (p.score >= 7 ? 'var(--red)' : p.score >= 4 ? 'var(--amber)' : 'var(--green)') : 'var(--dim)';
+  var risk = p.curado && p.score !== null ? Math.min(100, p.score * 10) : 0;
+  var dots = '';
+  if (p.curado && p.score !== null) {
+    var clr = p.score >= 7 ? 'r' : p.score >= 4 ? 'a' : 'g';
+    for (var i=1;i<=10;i++) dots += '<div class="dot'+(i<=p.score?' '+clr:'')+'"></div>';
+  }
+  var ps = '';
+  if (p.pepinos && p.pepinos.length) {
+    ps = p.pepinos.map(t => '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);"><span style="font-size:11px;font-weight:700;">⚠️ '+t+'</span></div>').join('');
+  } else {
+    ps = '<div style="text-align:center;padding:10px;font-size:11px;color:var(--green);">'+(p.curado?'✅ Ficha Limpa — Nenhum pepino curado':'⚪ Aguardando análise curada')+'</div>';
+  }
+  var cargo = p.cargo || p.tipo;
+  var html = '<div class="handle"></div>'
+    +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">'
+    +'<div class="avatar" style="width:52px;height:52px;">🏛️</div>'
+    +'<div style="flex:1;"><div style="font-size:14px;font-weight:900;">'+p.nome+'</div>'
+    +'<div style="font-size:10px;color:var(--dim);">'+cargo+' · '+(p.partido||'—')+' · '+(p.estado||'—')+'</div></div>'
+    +'<div style="text-align:right;"><div style="font-size:26px;font-weight:900;color:'+sc2+';">'+(p.curado&&p.score!==null?p.score:'?')+'</div>'
+    +'<div style="font-size:8px;color:'+sc2+';font-weight:700;">🥒</div></div></div>'
+    +(p.curado && p.score !== null ? '<div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;">'
+      +'<div style="display:flex;justify-content:space-between;margin-bottom:5px;">'
+      +'<div style="font-size:9px;font-weight:800;color:'+sc2+';">ÍNDICE DE RISCO</div>'
+      +'<div style="font-size:13px;font-weight:900;color:'+sc2+';">'+risk+'%</div></div>'
+      +'<div class="gauge-bar"><div class="gauge-fill" style="width:'+risk+'%;background:'+sc2+';"></div></div>'
+      +'</div>' : '')
+    +(dots ? '<div class="dots" style="margin-bottom:12px;">'+dots+'</div>' : '')
+    +'<div style="background:rgba(0,0,0,.3);border-radius:9px;padding:10px;font-size:10px;color:var(--muted);line-height:1.6;margin-bottom:12px;">'+p.resumo+'</div>'
+    +'<div style="font-size:10px;font-weight:800;color:rgba(255,255,255,.28);text-transform:uppercase;margin-bottom:6px;">Pepinos Documentados</div>'
+    +'<div style="margin-bottom:12px;">'+ps+'</div>';
   document.getElementById('modal-body').innerHTML = html;
   document.getElementById('modal').classList.add('open');
 }
 function closeModal(){ document.getElementById('modal').classList.remove('open'); }
-function goPage(page){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById('page-'+page).classList.add('active'); document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active')); document.getElementById('btn-'+page).classList.add('active');}
-function filtrarStat(modo){ document.getElementById('q').value=''; if(modo==='alto') ALL = ALL.filter(p=>p.curado && p.score>=7); else if(modo==='limpos') ALL = ALL.filter(p=>p.curado && p.score===0); renderGrid(); updateStats(); }
-updateStats(); renderGrid();
+function scanear() {
+  var q = (document.getElementById('scan-q').value||'').toLowerCase().trim();
+  var p = ALL.find(x => (x.nome||'').toLowerCase().includes(q));
+  var out = document.getElementById('scan-out');
+  if (!p) {
+    out.innerHTML = '<div class="card card-d"><div style="font-size:11px;font-weight:800;color:var(--amber);">⚠️ Não encontrado</div><div style="font-size:10px;color:var(--dim);margin-top:5px;">Use parte do nome.</div></div>';
+    return;
+  }
+  var sc2 = p.curado && p.score !== null ? (p.score >= 7 ? 'var(--red)' : p.score >= 4 ? 'var(--amber)' : 'var(--green)') : 'var(--dim)';
+  var risk = p.curado && p.score !== null ? Math.min(100, p.score * 10) : 0;
+  var cargo = p.cargo || p.tipo;
+  out.innerHTML = '<div class="card">'
+    +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">'
+    +'<div class="avatar">🏛️</div>'
+    +'<div><div style="font-size:13px;font-weight:900;">'+p.nome+'</div><div style="font-size:9px;color:var(--dim);">'+cargo+' · '+(p.partido||'—')+' · '+(p.estado||'—')+'</div></div>'
+    +'</div>'
+    +'<div style="background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:11px;margin-bottom:10px;">'
+    +'<div style="display:flex;justify-content:space-between;margin-bottom:5px;">'
+    +'<div style="font-size:9px;font-weight:800;color:'+sc2+';">ÍNDICE DE RISCO</div>'
+    +'<div style="font-size:14px;font-weight:900;color:'+sc2+';">'+(p.curado?risk+'%':'N/A')+'</div></div>'
+    +'<div class="gauge-bar"><div class="gauge-fill" style="width:'+(p.curado?risk:0)+'%;background:'+sc2+';"></div></div>'
+    +'</div>'
+    +'<div style="font-family:monospace;background:rgba(0,0,0,.4);border-radius:9px;padding:11px;font-size:10px;line-height:1.9;margin-bottom:10px;">'
+    +'<span style="color:var(--red);">⚠️ RESULTADO</span>\n'
+    +'────────────────────\n'
+    +'Nome: '+p.nome+'\n'
+    +'Cargo: '+cargo+'\n'
+    +'Partido: '+(p.partido||'—')+'\n'
+    +'Estado: '+(p.estado||'—')+'\n'
+    +'────────────────────\n'
+    +(p.curado?'Score: '+p.score+'/10\n'
+      +'Nível: '+(p.score>=7?'Alto Risco':p.score>=4?'Médio':'Baixo')+'\n'
+      +(p.pepinos&&p.pepinos.length?'Pepinos: '+p.pepinos.length+'\n':'Pepinos: 0\n')
+      +'Risco: '+risk+'%\n'
+      :'⚪ Aguardando análise curada\n')
+    +'────────────────────\n'
+    +'</div>'
+    +'<div style="font-size:10px;color:var(--muted);line-height:1.6;margin-bottom:10px;">'+p.resumo+'</div>'
+    +'</div>';
+}
+function renderRanking() {
+  var curated = ALL.filter(p => p.curado && p.score !== null).sort((a,b) => b.score - a.score);
+  function rk(list) {
+    return list.map((p,i) => '<div style="display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:10px;margin-bottom:6px;cursor:pointer;" onclick="openModal('+ALL.indexOf(p)+')">'
+      +'<div style="font-size:15px;font-weight:900;color:var(--dim);width:22px;">'+(i+1)+'</div>'
+      +'<div class="avatar" style="width:38px;height:38px;">🏛️</div>'
+      +'<div style="flex:1;"><div style="font-size:11.5px;font-weight:800;">'+p.nome+'</div><div style="font-size:9px;color:var(--dim);">'+(p.cargo||p.tipo)+'</div></div>'
+      +'<div style="font-size:16px;font-weight:900;color:'+(p.score>=7?'var(--red)':p.score>=4?'var(--amber)':'var(--green)')+'">'+p.score+'🥒</div>'
+      +'</div>').join('');
+  }
+  document.getElementById('rk-alto').innerHTML = rk(curated.filter(p => p.score >= 7));
+  document.getElementById('rk-medio').innerHTML = rk(curated.filter(p => p.score >= 4 && p.score <= 6));
+  document.getElementById('rk-baixo').innerHTML = rk(curated.filter(p => p.score <= 3));
+}
+function renderArsenal() {
+  var ferramentas = '<div class="sec">🛠️ Ferramentas de Jornalistas</div><div class="grid2">'
+    + '<div class="base-c" onclick="window.open(\'https://openrefine.org\',\'_blank\')">🔎 OpenRefine</div>'
+    + '<div class="base-c" onclick="window.open(\'https://archive.org/web\',\'_blank\')">📚 Wayback Machine</div>'
+    + '<div class="base-c" onclick="window.open(\'https://gephi.org\',\'_blank\')">🕸️ Gephi</div>'
+    + '<div class="base-c" onclick="window.open(\'https://tabula.technology\',\'_blank\')">🧾 Tabula</div>'
+    + '</div>';
+  document.getElementById('arsenal-content').innerHTML = ferramentas;
+}
+function goPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+pageId).classList.add('active');
+  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-'+pageId).classList.add('active');
+  if (pageId === 'ranking') renderRanking();
+}
+loadStatic();
 </script>
 </body>
 </html>
